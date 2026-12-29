@@ -17,7 +17,7 @@ Keep HolmesGPT behind one small interface of our own. If it gets in the way late
 | **Use HolmesGPT as a library (recommended)** | Working agent loop and connectors. Apache 2.0 license. Our code stays separate | We depend on its Python interface, which changes with the project |
 | Fork HolmesGPT | Full control | We would maintain about 62,000 lines of Python, mostly unrelated to data pipelines |
 | Start from [OpenSRE](https://github.com/Tracer-Cloud/opensre) | Already has Airflow tools. Apache 2.0 license | Labeled public alpha. Its focus is now failed CI runs. I found no lineage, dbt or Spark tools |
-| Build a new agent | Exact fit, and full control for training a planner | Weeks of work on parts that already exist, before we learn whether the idea works |
+| Build a new agent | Exact fit, and full control for training a planner | Rebuilds parts that already exist before we learn whether the idea works |
 
 ## What I tested
 
