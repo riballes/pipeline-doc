@@ -1,0 +1,12 @@
+shop:
+  target: postgres
+  outputs:
+    postgres:
+      type: postgres
+      host: "{{ env_var('WAREHOUSE_HOST', 'postgres') }}"
+      port: 5432
+      dbname: "{{ env_var('WAREHOUSE_DB', 'shop') }}"
+      user: shop_owner
+      password: shop_owner
+      schema: marts
+      threads: 2

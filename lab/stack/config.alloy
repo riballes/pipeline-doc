@@ -1,0 +1,38 @@
+// Ships every telemetry file to Loki. Labels stay few; everything else is in the line.
+local.file_match "all" {
+  sync_period = "1s"
+  path_targets = [
+    {"__path__" = "/telemetry/airflow/dag_id=*/run_id=*/task_id=*/*.log", "job" = "airflow"},
+    {"__path__" = "/telemetry/events/*.jsonl",   "job" = "pipeline"},
+    {"__path__" = "/telemetry/lineage/*.jsonl",  "job" = "lineage"},
+    {"__path__" = "/telemetry/deploys/*.jsonl",  "job" = "deploys"},
+    {"__path__" = "/telemetry/postgres/*.json",  "job" = "postgres"},
+  ]
+}
+
+loki.source.file "all" {
+  targets    = local.file_match.all.targets
+  forward_to = [loki.process.all.receiver]
+  file_watch {
+    min_poll_frequency = "250ms"
+    max_poll_frequency = "1s"
+  }
+}
+
+loki.process "all" {
+  stage.match {
+    selector = "{job=\"airflow\"}"
+    stage.regex {
+      source     = "filename"
+      expression = "dag_id=(?P<dag_id>[^/]+)/run_id=(?P<run_id>[^/]+)/task_id=(?P<task_id>[^/]+)/"
+    }
+    stage.labels { values = {dag_id = "", task_id = ""} }
+    stage.structured_metadata { values = {run_id = ""} }
+  }
+  stage.label_drop { values = ["filename"] }
+  forward_to = [loki.write.default.receiver]
+}
+
+loki.write "default" {
+  endpoint { url = "http://loki:3100/loki/api/v1/push" }
+}
