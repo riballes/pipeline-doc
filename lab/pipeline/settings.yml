@@ -1,0 +1,5 @@
+# Settings the pipeline reads on every run.
+lookback_days: 60
+prune_orders_at_source: true
+broadcast_customers: true
+shuffle_partitions: 8

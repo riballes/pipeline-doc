@@ -1,0 +1,15 @@
+version: 2
+sources:
+  - name: staging
+    database: "{{ env_var('WAREHOUSE_DB', 'shop') }}"
+    tables:
+      - name: order_lines
+models:
+  - name: fct_orders
+    columns:
+      - name: order_id
+        data_tests: [not_null]
+  - name: daily_revenue
+    columns:
+      - name: order_date
+        data_tests: [not_null]
