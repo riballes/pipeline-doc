@@ -1,6 +1,8 @@
 # Agent foundation: extend HolmesGPT or build new
 
-_Research for [issue #3](https://github.com/riballes/pipeline-doc/issues/3), as of 29 December 2026. Recommendation only; the choice is still open._
+_Research for [issue #3](https://github.com/riballes/pipeline-doc/issues/3), as of 29 December 2026._
+
+**Decision, 29 December 2026:** use HolmesGPT as a library.
 
 ## Recommendation
 
